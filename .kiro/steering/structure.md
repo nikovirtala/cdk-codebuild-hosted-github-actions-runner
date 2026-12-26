@@ -6,15 +6,21 @@
 .
 ├── src/                    # Source code
 │   └── index.ts           # Main construct implementation
+├── test/                   # Vitest tests
+│   ├── index.test.ts      # Template assertions for the construct
+│   └── tsconfig.json      # Type-check config for tests (generated)
 ├── .projen/               # Projen metadata (generated)
 ├── .github/               # GitHub workflows and configuration
 ├── .kiro/                 # Kiro AI assistant configuration
 │   └── steering/          # AI steering documents
-├── .vscode/               # VS Code settings
+├── .vscode/               # VS Code settings (generated)
 ├── .projenrc.ts           # Projen configuration (source of truth)
 ├── package.json           # Package metadata (generated)
 ├── biome.jsonc            # Biome configuration (generated)
-├── tsconfig.dev.json      # TypeScript configuration (generated)
+├── tsconfig.json          # TypeScript configuration (generated)
+├── pnpm-workspace.yaml    # pnpm settings (generated)
+├── mise.toml              # Node.js version for local development (generated)
+├── vitest.config.ts       # Vitest configuration (generated)
 ├── API.md                 # API documentation (generated)
 └── README.md              # Project documentation
 ```
@@ -52,13 +58,14 @@ The main entry point containing:
 **DO NOT manually edit these files** - they are managed by Projen:
 
 - `package.json`
-- `tsconfig.dev.json`
+- `tsconfig.json`, `test/tsconfig.json`
+- `pnpm-workspace.yaml`, `mise.toml`, `vitest.config.ts`
 - `biome.jsonc`
 - `.projen/**`
 - `.github/workflows/**`
 - API.md
 
-To modify these, edit `.projenrc.ts` and run `npx projen`.
+To modify these, edit `.projenrc.ts` and run `pnpm exec projen`.
 
 ## Import Conventions
 
