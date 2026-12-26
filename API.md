@@ -4,6 +4,8 @@
 
 ### CodebuildHostedGitHubActionsRunner <a name="CodebuildHostedGitHubActionsRunner" id="@nikovirtala/cdk-codebuild-hosted-github-actions-runner.CodebuildHostedGitHubActionsRunner"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 #### Initializers <a name="Initializers" id="@nikovirtala/cdk-codebuild-hosted-github-actions-runner.CodebuildHostedGitHubActionsRunner.Initializer"></a>
 
 ```typescript
