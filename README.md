@@ -49,7 +49,7 @@ export class MyStack extends Stack {
     new CodebuildHostedGitHubActionsRunner(this, 'GitHubActionsRunner', {
       repositoryOwner: 'myorg',
       repositoryName: 'myrepo',
-      tokenSecretArn: 'arn:aws:secretsmanager:region:account-id:secret:my-github-token',
+      tokenSecretArn: 'arn:aws:secretsmanager:eu-west-1:123456789012:secret:my-github-token-AbCdEf',
     });
   }
 }
@@ -62,7 +62,7 @@ The `CodebuildHostedGitHubActionsRunner` construct accepts the following propert
 - `codeBuildProjectName` (optional): The name of the CodeBuild project. If not provided, a name is generated based on the repository owner and name.
 - `repositoryOwner` (required): The owner of the GitHub repository.
 - `repositoryName` (required): The name of the GitHub repository.
-- `tokenSecretArn` (optional): The ARN of the Secrets Manager secret containing the GitHub token. This is required if the GitHub repository is private.
+- `tokenSecretArn` (optional): The ARN of the Secrets Manager secret containing the GitHub token. This is required if the GitHub repository is private. Use the complete ARN, including the 6-character suffix that Secrets Manager appends to the secret name.
 
 ### Integration with GitHub Actions
 
