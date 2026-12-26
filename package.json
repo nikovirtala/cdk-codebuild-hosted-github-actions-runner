@@ -45,7 +45,7 @@
     "@nikovirtala/projen-constructs": "0.5.25",
     "@types/node": "^22",
     "@vitest/coverage-v8": "^5",
-    "aws-cdk-lib": "2.221.1",
+    "aws-cdk-lib": "2.260.0",
     "commit-and-tag-version": "^13",
     "constructs": "10.5.1",
     "jsii": "~6.0.3",
