@@ -12,7 +12,7 @@ This project uses **Projen** with `AwsCdkConstructLibraryProject` from `@nikovir
 - **Language**: TypeScript (version set by the library)
 - **Package Manager**: pnpm (version set by the library)
 - **Node.js**: the build and CI use the library's Node.js version (`workflowNodeVersion`). The published package declares `engines.node >= 22.0.0` (`minNodeVersion`), which matches the Node.js versions AWS CDK supports.
-- **CDK Version**: AWS CDK 2.221.1 (`cdkVersion`), `constructs` 10.5.1 (`constructsVersion`). These are the minimums in the published peer dependencies.
+- **CDK Version**: AWS CDK 2.278.0 (`cdkVersion`), `constructs` 10.8.1 (the library default, `constructsVersion` is not set). These are the minimums in the published peer dependencies. The rule for raising `cdkVersion` is in the comment in `.projenrc.ts`.
 - **JSII**: follows the library's TypeScript version (for multi-language package generation)
 - **Testing**: Vitest with `aws-cdk-lib/assertions`
 - **Code Quality**: Biome (formatting and linting)

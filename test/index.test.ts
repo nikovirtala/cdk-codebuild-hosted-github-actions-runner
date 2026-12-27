@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { App, Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
 import { describe, expect, it } from "vitest";
@@ -80,6 +82,23 @@ describe("CodebuildHostedGitHubActionsRunner", () => {
             const { template } = synth();
 
             template.resourceCountIs("AWS::CodeBuild::SourceCredential", 0);
+        });
+    });
+
+    describe("README example", () => {
+        it("synthesises with the placeholder from the README", () => {
+            const readme = readFileSync(join(__dirname, "..", "README.md"), "utf8");
+            const example = readme.match(/new CodebuildHostedGitHubActionsRunner\(this, [\s\S]*?\}\);/)?.[0] ?? "";
+            const value = (name: string) => example.match(new RegExp(`${name}: '([^']+)'`))?.[1] ?? "";
+
+            const { template } = synth({
+                repositoryName: value("repositoryName"),
+                repositoryOwner: value("repositoryOwner"),
+                tokenSecretArn: value("tokenSecretArn"),
+            });
+
+            template.hasResourceProperties("AWS::CodeBuild::Project", { Name: "myorg-myrepo" });
+            template.resourceCountIs("AWS::CodeBuild::SourceCredential", 1);
         });
     });
 });

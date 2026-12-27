@@ -8,8 +8,18 @@ const project = new AwsCdkConstructLibraryProject({
         announce: true,
         twitter: "nikovirtala",
     },
-    cdkVersion: "2.221.1",
-    constructsVersion: "10.5.1",
+    /*
+     * The lowest aws-cdk-lib the package accepts (becomes the `aws-cdk-lib` peer dependency range).
+     * AWS publishes no end-of-life dates for aws-cdk-lib minor versions, so the floor is the lowest
+     * version without a known advisory of moderate or higher severity, in aws-cdk-lib itself or in a
+     * dependency it bundles. To find it, install each candidate version in an empty directory, run
+     * `npm audit --omit=dev`, and compare with the advisories of aws/aws-cdk
+     * (https://github.com/aws/aws-cdk/security/advisories). Raise the floor when that version
+     * changes. Checked 2026-12-26: 2.277.0 still bundles minimatch with GHSA-g3hv-75wg-m249
+     * (moderate), and 2.278.0 has only a low advisory left, in minimatch.
+     * `constructsVersion` is not set, so the library's default applies.
+     */
+    cdkVersion: "2.278.0",
     defaultReleaseBranch: "main",
     description: "A construct to create an AWS CodeBuild project that can be used to run GitHub Actions workflows",
     devDeps: ["@mrgrain/cdk-esbuild", "@nikovirtala/projen-constructs"],
